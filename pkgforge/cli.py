@@ -1,4 +1,5 @@
 # pkgforge prototype entry point (the packaging verifier).
+# prototype entry point for pkgforge
 import argparse
 import sys
 

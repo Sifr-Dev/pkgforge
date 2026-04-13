@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	npm pack --silent
+
+override_dh_auto_install:
+	npm install -g --prefix $(CURDIR)/debian/nodeapp/usr --no-audit --no-fund nodeapp-1.0.0.tgz
+
+override_dh_auto_test:

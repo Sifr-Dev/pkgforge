@@ -1,0 +1,25 @@
+# Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+pkgname=goapp
+pkgver=1.4.2
+pkgrel=0
+pkgdesc='Tail log files over HTTP'
+url=https://example.org/goapp
+arch="all"
+license="MIT"
+makedepends="go"
+options="!check"
+source="goapp-1.4.2.tar.gz::https://example.org/goapp/archive/v1.4.2.tar.gz"
+
+build() {
+	export CGO_ENABLED=0
+	go build -trimpath -o goapp .
+}
+
+package() {
+	install -Dm755 goapp "$pkgdir"/usr/bin/goapp
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  goapp-1.4.2.tar.gz
+"

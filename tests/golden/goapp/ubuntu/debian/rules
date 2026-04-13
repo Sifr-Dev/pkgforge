@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -trimpath -o goapp .
+
+override_dh_auto_install:
+	install -Dm755 goapp $(CURDIR)/debian/goapp/usr/bin/goapp
+
+override_dh_auto_test:

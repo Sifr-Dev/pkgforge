@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+echo "hello-svc installed"
+exit 0

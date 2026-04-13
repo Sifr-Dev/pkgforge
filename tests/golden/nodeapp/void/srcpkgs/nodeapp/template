@@ -1,0 +1,20 @@
+# Template file for 'nodeapp'
+pkgname=nodeapp
+version=1.0.0
+revision=1
+hostmakedepends="nodejs"
+short_desc='Lint markdown tables'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/nodeapp"
+distfiles="https://example.org/nodeapp/archive/v${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+do_install() {
+	npm pack --silent
+	npm install -g --prefix "${DESTDIR}/usr" --no-audit --no-fund nodeapp-${version}.tgz
+}
+
+post_install() {
+	vlicense LICENSE
+}

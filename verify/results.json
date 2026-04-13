@@ -1,0 +1,192 @@
+{
+  "arch": {
+    "tool": "makepkg + namcap",
+    "version": "Pacman v7.1.0 - libalpm v16.0.1; namcap 3.6.0",
+    "checks": [
+      {
+        "name": "makepkg builds the package",
+        "ok": true,
+        "detail": "-> Compressing package...\n==> Leaving fakeroot environment.\n==> Finished making: greeter 1.0.0-1 (Sat 05 Dec 2026 05:33:00 AM EET)"
+      },
+      {
+        "name": ".SRCINFO equals 'makepkg --printsrcinfo'",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "namcap reports no errors or warnings",
+        "ok": false,
+        "detail": "greeter W: Referenced library 'sh' is an uninstalled dependency (needed in files ['usr/bin/greet'])\ngreeter W: Dependency included, but may not be needed ('sh')"
+      },
+      {
+        "name": "namcap reports no errors",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "alpine": {
+    "tool": "abuild + apkbuild-lint",
+    "version": "apk-tools 2.14.4, compiled for x86_64.",
+    "checks": [
+      {
+        "name": "apkbuild-lint reports nothing",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "abuild checksum leaves our sha512sums unchanged",
+        "ok": true,
+        "detail": ">>> greeter: Updating the sha512sums in /tmp/opencode/pfwork/alpine/APKBUILD..."
+      },
+      {
+        "name": "abuild builds and signs the .apk",
+        "ok": true,
+        "detail": ">>> greeter: Cleaning up srcdir\n>>> greeter: Cleaning up pkgdir\n>>> greeter: Updating the pfwork/x86_64 repository index...\n>>> greeter: Signing the index...\nAPKINDEX.tar.gz\ngreeter-1.0.0-r0.apk"
+      },
+      {
+        "name": "apk verify accepts the signed package",
+        "ok": true,
+        "detail": "/tmp/home/packages/pfwork/x86_64/greeter-1.0.0-r0.apk: 0 - OK\nWARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.20/main: No such file or directory\nWARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.20/community: No such file or directory"
+      },
+      {
+        "name": "the apk ships usr/bin/greet",
+        "ok": true,
+        "detail": "WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.20/main: No such file or directory\nWARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.20/community: No such file or directory\nsha1:55502e2390ca2a6f9b59a5b340f86706a099df11  usr/bin/greet\nsha1:d017b2e092aad766025518e77063d63e1b4c9b1d  usr/share/licenses/greeter/LICENSE\nsha1:4f8360851a07b36360d47a5d2579804927a85d96  usr/share/man/man1/greet.1.gz"
+      }
+    ]
+  },
+  "fedora": {
+    "tool": "rpmbuild + rpmlint",
+    "version": "RPM version 6.0.1; rpmlint 2.10.0",
+    "checks": [
+      {
+        "name": "rpmbuild -ba builds the binary and source rpm",
+        "ok": true,
+        "detail": "/rpm-fedora/BUILD/greeter-1.0.0-build\n+ test -d /tmp/opencode/pfwork/rpm-fedora/BUILD/greeter-1.0.0-build\n+ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /tmp/opencode/pfwork/rpm-fedora/BUILD/greeter-1.0.0-build\n+ rm -rf /tmp/opencode/pfwork/rpm-fedora/BUILD/greeter-1.0.0-build\n+ RPM_EC=0\n++ jobs -p\n+ exit 0"
+      },
+      {
+        "name": "rpmlint reports no errors",
+        "ok": true,
+        "detail": "r loading plugin: libaspell.so.15: cannot open shared object file: No such file or directory\n\n(process:647908): libenchant-WARNING **: 05:33:03.425: broker.vala:159: Error loading plugin: libhspell.so.0: cannot open shared object file: No such file or directory\n\n(process:647908): libenchant-WARNING **: 05:33:03.425: broker.vala:159: Error loading plugin: libnuspell.so.5: cannot open shared object file: No such file or directory\n\n(process:647908): libenchant-WARNING **: 05:33:03.425: broker.vala:159: Error loading plugin: libvoikko.so.1: cannot open shared object file: No such file or directory"
+      },
+      {
+        "name": "rpmlint reports no warnings",
+        "ok": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "opensuse": {
+    "tool": "rpmbuild + rpmlint",
+    "version": "RPM version 6.0.1; rpmlint 2.10.0",
+    "checks": [
+      {
+        "name": "rpmbuild -ba builds the binary and source rpm",
+        "ok": true,
+        "detail": "nsuse/BUILD/greeter-1.0.0-build\n+ test -d /tmp/opencode/pfwork/rpm-opensuse/BUILD/greeter-1.0.0-build\n+ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /tmp/opencode/pfwork/rpm-opensuse/BUILD/greeter-1.0.0-build\n+ rm -rf /tmp/opencode/pfwork/rpm-opensuse/BUILD/greeter-1.0.0-build\n+ RPM_EC=0\n++ jobs -p\n+ exit 0"
+      },
+      {
+        "name": "rpmlint reports no errors",
+        "ok": true,
+        "detail": "r loading plugin: libaspell.so.15: cannot open shared object file: No such file or directory\n\n(process:648361): libenchant-WARNING **: 05:33:04.124: broker.vala:159: Error loading plugin: libhspell.so.0: cannot open shared object file: No such file or directory\n\n(process:648361): libenchant-WARNING **: 05:33:04.124: broker.vala:159: Error loading plugin: libnuspell.so.5: cannot open shared object file: No such file or directory\n\n(process:648361): libenchant-WARNING **: 05:33:04.124: broker.vala:159: Error loading plugin: libvoikko.so.1: cannot open shared object file: No such file or directory"
+      },
+      {
+        "name": "rpmlint reports no warnings",
+        "ok": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "debian": {
+    "tool": "dpkg-buildpackage + lintian",
+    "version": "Debian dpkg-buildpackage version 1.22.6.; Lintian v2.117.0ubuntu1.6",
+    "checks": [
+      {
+        "name": "dpkg-buildpackage builds the .deb from the generated debian/ directory",
+        "ok": true,
+        "detail": "LC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\ndpkg-buildpackage: info: binary-only upload (no source included)"
+      },
+      {
+        "name": "lintian reports no errors",
+        "ok": true,
+        "detail": "perl: warning: Setting locale failed.\nperl: warning: Please check that your locale settings:\n\tLANGUAGE = (unset),\n\tLC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\nrunning with root privileges is not recommended!"
+      },
+      {
+        "name": "lintian reports no warnings",
+        "ok": true,
+        "detail": "perl: warning: Setting locale failed.\nperl: warning: Please check that your locale settings:\n\tLANGUAGE = (unset),\n\tLC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\nrunning with root privileges is not recommended!"
+      }
+    ]
+  },
+  "ubuntu": {
+    "tool": "dpkg-buildpackage + lintian",
+    "version": "Debian dpkg-buildpackage version 1.22.6.; Lintian v2.117.0ubuntu1.6",
+    "checks": [
+      {
+        "name": "dpkg-buildpackage builds the .deb from the generated debian/ directory",
+        "ok": true,
+        "detail": "LC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\ndpkg-buildpackage: info: binary-only upload (no source included)"
+      },
+      {
+        "name": "lintian reports no errors",
+        "ok": true,
+        "detail": "perl: warning: Setting locale failed.\nperl: warning: Please check that your locale settings:\n\tLANGUAGE = (unset),\n\tLC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\nrunning with root privileges is not recommended!"
+      },
+      {
+        "name": "lintian reports no warnings",
+        "ok": true,
+        "detail": "perl: warning: Setting locale failed.\nperl: warning: Please check that your locale settings:\n\tLANGUAGE = (unset),\n\tLC_ALL = (unset),\n\tLANG = \"en_US.UTF-8\"\n    are supported and installed on your system.\nperl: warning: Falling back to the standard locale (\"C\").\nrunning with root privileges is not recommended!"
+      }
+    ]
+  },
+  "nix": {
+    "tool": "nix-instantiate + nix-build",
+    "version": "nix (Nix) 2.36.0",
+    "checks": [
+      {
+        "name": "nix-instantiate --parse accepts default.nix",
+        "ok": true,
+        "detail": "example.org/greeter\"; license = (lib).licenses.mit; mainProgram = \"greet\"; platforms = (lib).platforms.unix; }; pname = \"greeter\"; src = (fetchurl { hash = \"sha256-HaiXiF9YQJdoJ+iOwFSHX266kqIzNsmBcCxnC4p2ByM=\"; url = \"file:///tmp/opencode/pfwork/nix/greeter-1.0.0.tar.gz\"; }); version = \"1.0.0\"; }))"
+      },
+      {
+        "name": "nix-build builds the derivation against nixpkgs",
+        "ok": false,
+        "detail": ".gz\n       > error: cannot download greeter-1.0.0.tar.gz from any mirror\n       For full logs, run:\n         nix-store -l /nix/store/n0x1mspxi65airmw8vs1is192bj6ihm7-greeter-1.0.0.tar.gz.drv\nerror: Cannot build '/nix/store/cw1aj0rgrn24v5l98xsidngz591f1z7x-greeter-1.0.0.drv'.\n       Reason: 1 dependency failed.\n       Output paths:\n         /nix/store/7qanl9n3kc7g00ndxrwbdcd3bk9q5qzy-greeter-1.0.0"
+      }
+    ]
+  },
+  "gentoo": {
+    "tool": "pkgcheck",
+    "version": "pkgcheck 0.10.50 -- released Wed Nov 18 20:29:09 2026",
+    "checks": [
+      {
+        "name": "pkgcheck scan reports no errors",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "void": {
+    "tool": "xlint (xtools)",
+    "version": "sh: line 1: xbps-query: command not found",
+    "checks": [
+      {
+        "name": "xlint reports nothing",
+        "ok": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "homebrew": {
+    "tool": "ruby -c (syntax only)",
+    "version": "ruby 3.4.13 (2025-01-06 revision 48857d6f2e) +PRISM [x86_64-linux]",
+    "checks": [
+      {
+        "name": "formula parses as Ruby",
+        "ok": true,
+        "detail": "Syntax OK"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and golden tests
+        run: cd tests && PYTHONPATH=../src python -m unittest discover -v
+      - name: Install and run the CLI
+        run: |
+          pip install .
+          pkgforge check examples/greeter/pkgforge.json
+          pkgforge generate -m examples/greeter/pkgforge.json --source-dir examples/greeter -o /tmp/out
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm python git namcap
+      - uses: actions/checkout@v4
+      - name: Generate and build the PKGBUILD with makepkg
+        run: |
+          useradd -m builder
+          PYTHONPATH=src python -m pkgforge generate -m examples/greeter/pkgforge.json -t arch --source-dir examples/greeter -o /tmp/out
+          cp -r /tmp/out/arch /home/builder/arch
+          cp /tmp/out/greeter-1.0.0.tar.gz /home/builder/arch/
+          chown -R builder /home/builder
+          su builder -c 'cd ~/arch && makepkg --printsrcinfo | diff - .SRCINFO && makepkg -f --nodeps'
+  debian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y debhelper lintian devscripts
+      - name: Generate debian/ and build with dpkg-buildpackage, then lintian
+        run: |
+          PYTHONPATH=src python3 -m pkgforge generate -m examples/greeter/pkgforge.json -t ubuntu -o /tmp/out
+          cp -r examples/greeter /tmp/greeter-1.0.0
+          cp -r /tmp/out/ubuntu/debian /tmp/greeter-1.0.0/
+          cd /tmp/greeter-1.0.0 && dpkg-buildpackage -us -uc -b
+          lintian --pedantic -I --suppress-tags bad-distribution-in-changes-file,initial-upload-closes-no-bugs /tmp/*.changes

@@ -1,0 +1,7 @@
+[project]
+name = "pyapp"
+version = "2.1.0"
+description = "Count words in text files"
+
+[project.scripts]
+pyapp = "pyapp:main"

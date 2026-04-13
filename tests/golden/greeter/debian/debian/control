@@ -1,0 +1,17 @@
+Source: greeter
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Build-Depends: debhelper-compat (= 13),
+ build-essential
+Standards-Version: 4.7.0
+Homepage: https://example.org/greeter
+Rules-Requires-Root: no
+
+Package: greeter
+Architecture: all
+Depends: ${misc:Depends}
+Description: Print a greeting in English or Arabic
+ greeter prints a short greeting in English or Arabic. It is a single shell
+ script with a Makefile and a manual page, and it serves as the test project
+ for this packager.

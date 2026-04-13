@@ -1,0 +1,9 @@
+# Filters for rpmlint when run outside Fedora and openSUSE with their own configuration.
+# Each one is an artefact of this test environment, not a problem in the generated spec.
+addFilter("no-group-tag")            # Fedora and openSUSE no longer want a Group tag
+addFilter("no-buildroot-tag")        # BuildRoot is obsolete since RPM 4.6
+addFilter("invalid-url Source0")     # Source0 is a local file name in the test run
+addFilter("invalid-license")         # the Fedora licence database is not installed here
+addFilter("no-signature")            # test packages are not signed
+addFilter("no-packager-tag")         # distributions set Packager when they build
+addFilter("manpage-not-compressed")  # conda rpmlint expects bz2, distros differ

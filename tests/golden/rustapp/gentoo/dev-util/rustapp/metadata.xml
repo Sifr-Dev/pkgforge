@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>Salahy@tutanota.com</email>
+		<name>Mohamed Salahy</name>
+	</maintainer>
+	<longdescription>rustapp walks a directory tree and reports files with identical content.</longdescription>
+</pkgmetadata>

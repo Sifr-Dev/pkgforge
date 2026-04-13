@@ -1,0 +1,15 @@
+Source: goapp
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Build-Depends: debhelper-compat (= 13),
+ golang-go
+Standards-Version: 4.7.0
+Homepage: https://example.org/goapp
+Rules-Requires-Root: no
+
+Package: goapp
+Architecture: any
+Depends: ${misc:Depends}
+Description: Tail log files over HTTP
+ goapp serves the tail of a log file over HTTP for quick checks.

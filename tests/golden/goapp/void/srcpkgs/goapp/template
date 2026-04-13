@@ -1,0 +1,17 @@
+# Template file for 'goapp'
+pkgname=goapp
+version=1.4.2
+revision=1
+build_style=go
+go_import_path=example.org/goapp
+hostmakedepends="go"
+short_desc='Tail log files over HTTP'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/goapp"
+distfiles="https://example.org/goapp/archive/v${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	vlicense LICENSE
+}

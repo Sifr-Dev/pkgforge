@@ -1,0 +1,13 @@
+pkgbase = goapp
+	pkgdesc = Tail log files over HTTP
+	pkgver = 1.4.2
+	pkgrel = 1
+	url = https://example.org/goapp
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	source = goapp-1.4.2.tar.gz::https://example.org/goapp/archive/v1.4.2.tar.gz
+	sha256sums = SKIP
+
+pkgname = goapp

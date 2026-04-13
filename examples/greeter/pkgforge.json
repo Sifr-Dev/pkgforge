@@ -1,0 +1,28 @@
+{
+  "name": "greeter",
+  "version": "1.0.0",
+  "summary": "Print a greeting in English or Arabic",
+  "description": "greeter prints a short greeting in English or Arabic. It is a single shell script with a Makefile and a manual page, and it serves as the test project for this packager.",
+  "license": "MIT",
+  "homepage": "https://example.org/greeter",
+  "maintainer": "Mohamed Salahy <Salahy@tutanota.com>",
+  "build_system": "make",
+  "noarch": true,
+  "binaries": [
+    "greet"
+  ],
+  "docs": [
+    "README.md"
+  ],
+  "license_files": [
+    "LICENSE"
+  ],
+  "changelog_date": "2025-04-16",
+  "requires": [
+    "sh"
+  ],
+  "test_command": "make test",
+  "man_pages": [
+    "greet.1"
+  ]
+}

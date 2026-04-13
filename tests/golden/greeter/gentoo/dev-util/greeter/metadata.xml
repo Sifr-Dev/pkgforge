@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>Salahy@tutanota.com</email>
+		<name>Mohamed Salahy</name>
+	</maintainer>
+	<longdescription>greeter prints a short greeting in English or Arabic. It is a single shell script with a Makefile and a manual page, and it serves as the test project for this packager.</longdescription>
+</pkgmetadata>

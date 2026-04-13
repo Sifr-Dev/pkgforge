@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_install:
+	install -Dm755 target/release/rustapp $(CURDIR)/debian/rustapp/usr/bin/rustapp
+
+override_dh_auto_test:

@@ -1,0 +1,25 @@
+# Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+pkgname=rustapp
+pkgver=0.3.0_rc1
+pkgrel=0
+pkgdesc='Find duplicate files'
+url=https://example.org/rustapp
+arch="all"
+license="MIT"
+makedepends="cargo"
+options="!check"
+builddir="$srcdir/$pkgname-0.3.0-rc1"
+source="rustapp-0.3.0-rc1.tar.gz::https://example.org/rustapp/archive/v0.3.0-rc1.tar.gz"
+
+build() {
+	cargo build --release --locked
+}
+
+package() {
+	install -Dm755 target/release/rustapp "$pkgdir"/usr/bin/rustapp
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  rustapp-0.3.0-rc1.tar.gz
+"

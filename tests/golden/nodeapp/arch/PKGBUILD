@@ -1,0 +1,23 @@
+# Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+pkgname=nodeapp
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Lint markdown tables'
+arch=('any')
+url=https://example.org/nodeapp
+license=('MIT')
+depends=()
+makedepends=('npm')
+source=("nodeapp-1.0.0.tar.gz::https://example.org/nodeapp/archive/v1.0.0.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    npm pack --silent
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    npm install -g --prefix "$pkgdir/usr" --no-audit --no-fund "$srcdir/$pkgname-$pkgver/nodeapp-$pkgver.tgz"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

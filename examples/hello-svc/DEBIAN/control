@@ -1,0 +1,10 @@
+Package: hello-svc
+Version: 1.0.0-1
+Architecture: all
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Depends: python3 (>= 3.10)
+Section: utils
+Priority: optional
+Description: Tiny example service used to demonstrate pkgforge
+ Prints a greeting on a timer. It exists to show how a package tree is laid
+ out, built, linted and checked against dpkg-deb.

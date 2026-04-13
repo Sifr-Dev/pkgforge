@@ -1,0 +1,16 @@
+Source: nodeapp
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Build-Depends: debhelper-compat (= 13),
+ nodejs,
+ npm
+Standards-Version: 4.7.0
+Homepage: https://example.org/nodeapp
+Rules-Requires-Root: no
+
+Package: nodeapp
+Architecture: all
+Depends: ${misc:Depends}
+Description: Lint markdown tables
+ nodeapp checks that markdown tables are aligned and complete.

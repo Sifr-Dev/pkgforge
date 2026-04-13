@@ -1,0 +1,16 @@
+Source: rustapp
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.0
+Homepage: https://example.org/rustapp
+Rules-Requires-Root: no
+
+Package: rustapp
+Architecture: any
+Depends: ${misc:Depends}
+Description: Find duplicate files
+ rustapp walks a directory tree and reports files with identical content.

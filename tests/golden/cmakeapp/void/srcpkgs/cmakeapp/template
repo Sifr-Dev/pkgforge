@@ -1,0 +1,16 @@
+# Template file for 'cmakeapp'
+pkgname=cmakeapp
+version=3.0.1
+revision=1
+build_style=cmake
+hostmakedepends="cmake gcc zlib-devel"
+short_desc='Convert images between formats'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/cmakeapp"
+distfiles="https://example.org/cmakeapp/archive/${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	vlicense LICENSE
+}

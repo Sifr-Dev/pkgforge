@@ -1,4 +1,12 @@
 {
+  "_meta": {
+    "schema": 1,
+    "generator": "verify/run_verification.py",
+    "example": "examples/greeter",
+    "input_sha256": "a60ef05f14c8ae145d84067bcd11f30ae247aa20d17877f4068d5e48c689ce5b",
+    "target_count": 10,
+    "check_count": 26
+  },
   "arch": {
     "tool": "makepkg + namcap",
     "version": "Pacman v7.1.0 - libalpm v16.0.1; namcap 3.6.0",

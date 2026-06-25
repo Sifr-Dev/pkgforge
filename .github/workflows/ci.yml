@@ -18,6 +18,58 @@ jobs:
           pip install .
           pkgforge check examples/greeter/pkgforge.json
           pkgforge generate -m examples/greeter/pkgforge.json --source-dir examples/greeter -o /tmp/out
+
+  verify-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check verification evidence is current
+        run: python3 verify/check_results.py
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the host-native distribution tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debhelper lintian devscripts ruby
+      - name: Run the project verification driver
+        env:
+          PKGFORGE_HOST_NATIVE: ubuntu
+          PKGFORGE_RESULTS: verify/results-ci.json
+        run: python3 verify/run_verification.py examples/greeter ubuntu debian homebrew
+      - name: Record targets this runner cannot verify
+        run: |
+          {
+            echo "## Verification coverage"
+            echo ""
+            echo "Executed by \`verify/run_verification.py\` on this runner: ubuntu, debian, homebrew."
+            echo "The other targets are not marked as passing. They are blocked here for the reasons below."
+            echo ""
+            echo "| Target | Status | Reason |"
+            echo "|---|---|---|"
+            echo "| arch | run in the \`arch\` job | Ubuntu runner has no pacman/makepkg; the Arch job builds and inspects the PKGBUILD |"
+            echo "| fedora | blocked | needs the conda RPM/rpmlint environment used for verify/results.json |"
+            echo "| opensuse | blocked | needs the conda RPM/rpmlint environment used for verify/results.json |"
+            echo "| alpine | blocked | abuild/apk are not available on the Ubuntu runner |"
+            echo "| nix | blocked | nix-build is refused under the sandbox/trusted-user policy; see docs/verification.md |"
+            echo "| void | blocked | xlint from xtools is not packaged for the Ubuntu runner |"
+            echo "| gentoo | blocked | pkgcheck is not installed on the Ubuntu runner |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Verification blocked::arch, fedora, openSUSE, Alpine, Nix, Void and Gentoo are recorded as blocked on this runner, not silently passed."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verification-results
+          path: verify/results-ci.json
+          if-no-files-found: error
+
   arch:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
@@ -32,6 +84,13 @@ jobs:
           cp /tmp/out/greeter-1.0.0.tar.gz /home/builder/arch/
           chown -R builder /home/builder
           su builder -c 'cd ~/arch && makepkg --printsrcinfo | diff - .SRCINFO && makepkg -f --nodeps'
+      - name: Keep the known namcap warning visible
+        run: |
+          su builder -c 'cd ~/arch && namcap PKGBUILD *.pkg.tar.zst' 2>&1 | tee /tmp/namcap.log
+          if grep -q "Referenced library 'sh'" /tmp/namcap.log || grep -q "Dependency included.*'sh'" /tmp/namcap.log; then
+            echo "::warning title=Known namcap warning::namcap reports 'sh' as an uninstalled library for usr/bin/greet; docs/verification.md records this warning and does not hide it."
+          fi
+
   debian:
     runs-on: ubuntu-latest
     steps:

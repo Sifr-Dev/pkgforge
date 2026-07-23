@@ -11,11 +11,32 @@ cd tests && PYTHONPATH=../src python3 -m unittest discover
 ```
 
 ```
-Ran 67 tests in 0.315s
+Ran 71 tests in 0.837s
 OK
 ```
 
 The matrix also lists Python 3.10. That half was not reproduced in a container.
+
+## verify-results job
+
+Environment: the development host, Python 3.14.10. This is the update gate; it needs no distribution tools.
+
+```
+python3 verify/check_results.py
+```
+
+```
+verify/results.json: 10 targets, 26 checks, 24 passing, 2 known non-pass
+  arch: namcap reports no errors or warnings
+    known warning: namcap reports 'sh' as an uninstalled library for usr/bin/greet; docs/verification.md records it
+  nix: nix-build builds the derivation against nixpkgs
+    blocked: nix-build could not fetch/build the local tarball under the sandbox/trusted-user policy; docs/verification.md records it
+OK: verification evidence matches the manifest, example source and schema
+```
+
+## verify job
+
+The GitHub job runs the same driver on `ubuntu-latest` with `PKGFORGE_HOST_NATIVE=ubuntu` for the `ubuntu`, `debian` and `homebrew` targets, and uploads `verify/results-ci.json`. The remaining targets need the distribution root filesystems, the conda RPM environment, or `nix-build`; the job writes their status as blocked in the step summary instead of recording a pass. That job has not been reproduced on this Arch host, which has no lintian.
 
 ## debian job
 

@@ -1,1 +1,2 @@
 {"name":"goapp","version":"1.4.2","summary":"Tail log files over HTTP","description":"goapp serves the tail of a log file over HTTP for quick checks.","homepage":"https://example.org/goapp","maintainer": "Mohamed Salahy <Salahy@tutanota.com>", "license": "MIT", "changelog_date": "2025-04-16","build_system":"go","binaries":["goapp"],"docs":["README.md"],"license_files":["LICENSE"],"source_url":"https://example.org/goapp/archive/v{version}.tar.gz","nix_hash_extra":{"vendorHash":"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="}}
+

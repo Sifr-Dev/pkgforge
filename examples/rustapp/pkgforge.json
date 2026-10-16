@@ -1,1 +1,2 @@
 {"name":"rustapp","version":"0.3.0-rc1","summary":"Find duplicate files","description":"rustapp walks a directory tree and reports files with identical content.","homepage":"https://example.org/rustapp","maintainer": "Mohamed Salahy <Salahy@tutanota.com>", "license": "MIT", "changelog_date": "2025-04-16","build_system":"rust","binaries":["rustapp"],"docs":["README.md"],"license_files":["LICENSE"],"source_url":"https://example.org/rustapp/archive/v{version}.tar.gz","nix_hash_extra":{"cargoHash":"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="}}
+

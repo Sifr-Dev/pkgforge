@@ -3,7 +3,7 @@
     "schema": 1,
     "generator": "verify/run_verification.py",
     "example": "examples/greeter",
-    "input_sha256": "a60ef05f14c8ae145d84067bcd11f30ae247aa20d17877f4068d5e48c689ce5b",
+    "input_sha256": "687837b0a892f4d6c926d5d3619b841f21881e2328e7224a5a22a177c03e9f83",
     "target_count": 10,
     "check_count": 26
   },
@@ -198,4 +198,3 @@
     ]
   }
 }
-

@@ -3,8 +3,10 @@
 
 Needs unprivileged user namespaces, bubblewrap, and distro root filesystems.
 See docs/verification.md for how the environment is set up. Every result is
-written to verify/results.json together with the tool name and version that
-produced it. A target with no entry for a check was not verified for that check.
+written to verify/results.json (override with PKGFORGE_RESULTS) together with
+the tool name and version that produced it and a `_meta` fingerprint of the
+example source. A target with no entry for a check was not verified for that
+check.
 """
 
 from __future__ import annotations
@@ -21,8 +23,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(HERE))
 
 from pkgforge import generate, manifest, source  # noqa: E402
+
+import results_schema  # noqa: E402
 
 ROOTFS = Path(os.environ.get("PKGFORGE_ROOTFS", "/downloads/rootfs"))
 BWRAP = os.environ.get("BWRAP", "/tmp/nixp/.nix-portable/bin/bwrap")
@@ -34,6 +39,7 @@ CONDA = Path(os.environ.get("PKGFORGE_CONDA", "/tmp/mamba/envs/tools"))
 WORK = Path(os.environ.get("PKGFORGE_WORK", "/tmp/v2"))
 RPMLINT = os.environ.get("PKGFORGE_RPMLINT", "/tmp/rpmlint-run")
 NIXP = os.environ.get("PKGFORGE_NIXP", "/tmp/probe/nix-portable")
+RESULTS_PATH = Path(os.environ.get("PKGFORGE_RESULTS", HERE / "results.json"))
 
 results: dict[str, dict] = {}
 
@@ -264,7 +270,15 @@ def main(argv: list[str]) -> int:
             fn()
         except Exception as exc:  # keep going: one broken target must not hide the rest
             record(name, "driver", "", "driver ran without an exception", False, repr(exc))
-    (HERE / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+    try:
+        example_label = example.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        example_label = str(example.resolve())
+    meta = results_schema.build_meta(ROOT, example_label, results)
+    payload = {"_meta": meta, **results}
+    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RESULTS_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    print(f"\nwrote {RESULTS_PATH} against {example_label} ({meta['input_sha256'][:12]})")
     bad = [(t, c["name"]) for t, v in results.items() for c in v["checks"] if not c["ok"]]
     print(f"\n{sum(len(v['checks']) for v in results.values())} checks, {len(bad)} failing")
     for t, n in bad:

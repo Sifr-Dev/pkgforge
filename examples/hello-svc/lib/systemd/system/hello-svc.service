@@ -1,0 +1,9 @@
+[Unit]
+Description=hello-svc example
+
+[Service]
+ExecStart=/usr/bin/hello-svc --daemon
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

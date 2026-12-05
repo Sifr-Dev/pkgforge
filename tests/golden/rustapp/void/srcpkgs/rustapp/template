@@ -1,0 +1,17 @@
+# Template file for 'rustapp'
+pkgname=rustapp
+version=0.3.0_rc1
+revision=1
+build_style=cargo
+hostmakedepends="cargo"
+short_desc='Find duplicate files'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/rustapp"
+distfiles="https://example.org/rustapp/archive/v0.3.0-rc1.tar.gz"
+wrksrc="rustapp-0.3.0-rc1"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	vlicense LICENSE
+}

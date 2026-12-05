@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pkgforge"
+version = "0.1.0"
+description = "Generate native packaging for ten Linux distributions from one manifest"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohamed Salahy", email = "Salahy@tutanota.com" }]
+
+[project.scripts]
+pkgforge = "pkgforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

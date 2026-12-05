@@ -1,0 +1,24 @@
+# Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+pkgname=rustapp
+pkgver=0.3.0rc1
+pkgrel=1
+pkgdesc='Find duplicate files'
+arch=('x86_64' 'aarch64')
+url=https://example.org/rustapp
+license=('MIT')
+depends=()
+makedepends=('cargo')
+source=("rustapp-0.3.0-rc1.tar.gz::https://example.org/rustapp/archive/v0.3.0-rc1.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-0.3.0-rc1"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo build --release --locked
+}
+
+package() {
+    cd "$srcdir/$pkgname-0.3.0-rc1"
+    install -Dm755 "target/release/rustapp" "$pkgdir/usr/bin/rustapp"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,13 @@
+pkgbase = rustapp
+	pkgdesc = Find duplicate files
+	pkgver = 0.3.0rc1
+	pkgrel = 1
+	url = https://example.org/rustapp
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	source = rustapp-0.3.0-rc1.tar.gz::https://example.org/rustapp/archive/v0.3.0-rc1.tar.gz
+	sha256sums = SKIP
+
+pkgname = rustapp

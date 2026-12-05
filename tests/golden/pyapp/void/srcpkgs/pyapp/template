@@ -1,0 +1,16 @@
+# Template file for 'pyapp'
+pkgname=pyapp
+version=2.1.0
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel"
+short_desc='Count words in text files'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/pyapp"
+distfiles="https://example.org/pyapp/releases/pyapp-${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	vlicense LICENSE
+}

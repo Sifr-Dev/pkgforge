@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>Salahy@tutanota.com</email>
+		<name>Mohamed Salahy</name>
+	</maintainer>
+	<longdescription>cmakeapp converts raster images between common formats from the command line.</longdescription>
+</pkgmetadata>

@@ -1,0 +1,9 @@
+#!/bin/sh
+# greet: print a greeting in English or Arabic
+set -eu
+case "${1:-en}" in
+  en) echo "Hello, ${2:-world}" ;;
+  ar) echo "مرحبا، ${2:-يا عالم}" ;;
+  -h|--help) echo "usage: greet [en|ar] [name]" ;;
+  *) echo "greet: unknown language $1" >&2; exit 2 ;;
+esac

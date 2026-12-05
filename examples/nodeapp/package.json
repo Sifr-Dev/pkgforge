@@ -1,0 +1,1 @@
+{"name":"nodeapp","version":"1.0.0","description":"Lint markdown tables","bin":{"nodeapp":"cli.js"},"license":"MIT"}

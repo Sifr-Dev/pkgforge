@@ -1,0 +1,19 @@
+Source: cmakeapp
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <Salahy@tutanota.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ build-essential,
+ zlib1g-dev
+Standards-Version: 4.7.0
+Homepage: https://example.org/cmakeapp
+Rules-Requires-Root: no
+
+Package: cmakeapp
+Architecture: any
+Depends: ${misc:Depends},
+ ${shlibs:Depends}
+Description: Convert images between formats
+ cmakeapp converts raster images between common formats from the command
+ line.

@@ -1,0 +1,17 @@
+# Template file for 'greeter'
+pkgname=greeter
+version=1.0.0
+revision=1
+build_style=gnu-makefile
+make_install_args="PREFIX=/usr"
+hostmakedepends="make gcc"
+short_desc='Print a greeting in English or Arabic'
+maintainer='Mohamed Salahy <Salahy@tutanota.com>'
+license="MIT"
+homepage="https://example.org/greeter"
+distfiles="greeter-${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	vlicense LICENSE
+}

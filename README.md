@@ -16,12 +16,12 @@ I ran the distributions' own tools on the generated output. The full table with 
 | Arch | makepkg 7.1.0, namcap 3.6.0 | Built, .SRCINFO matches makepkg, one namcap warning |
 | Fedora, openSUSE | RPM 6.1.0, rpmlint 2.10.0 | Built and linted, with documented filters |
 | Alpine | abuild, apk-tools 3.0.11, apkbuild-lint | Built, signed and verified |
-| Nix | Nix 2.20.6 | Built with nix-build |
+| Nix | Nix 2.36.0 | Parse checked; `nix-build` blocked by sandbox policy |
 | Void | xlint (xtools) | Linted only |
 | Gentoo | pkgcheck 0.10.34 | Linted only |
 | Homebrew | ruby -c | Syntax only |
 
-Homebrew is not verified beyond syntax. Gentoo and Void were linted, not built. Fedora and openSUSE were built with RPM from conda, not in a distribution chroot. The details and every filter are in the verification doc.
+Homebrew is not verified beyond syntax. Gentoo and Void were linted, not built. Fedora and openSUSE were built with RPM from conda, not in a distribution chroot. Nix is parse-checked; `nix-build` is blocked by the sandbox/trusted-user policy. The details and every filter are in [docs/verification.md](docs/verification.md). The `verify/check_results.py` gate fails if `verify/results.json` is missing, stale against the example source, or has the wrong number of targets or checks.
 
 ## Install
 
@@ -74,7 +74,7 @@ Supported build systems are make, cmake, python, rust, go, node and script. Depe
 cd tests && PYTHONPATH=../src python3 -m unittest discover
 ```
 
-67 tests. They include golden files for six example projects across all ten targets, and a fuzz comparison of the Debian version ordering against `dpkg --compare-versions` when dpkg is present. To refresh the golden files after a deliberate change, run with `PKGFORGE_UPDATE_GOLDEN=1`.
+71 tests. They include golden files for six example projects across all ten targets, and a fuzz comparison of the Debian version ordering against `dpkg --compare-versions` when dpkg is present. To refresh the golden files after a deliberate change, run with `PKGFORGE_UPDATE_GOLDEN=1`. The verification update gate has its own tests in `tests/test_verify_gate.py`.
 
 ## Layout
 
@@ -82,23 +82,23 @@ cd tests && PYTHONPATH=../src python3 -m unittest discover
 src/pkgforge/       manifest, maps, versions, source, detect, cli, targets/
 src/pkgforge/deb/   ar, control, version, build, inspect, lint, verify
 examples/           greeter (verified) and five generation-only projects
-verify/             the verification driver, results.json and rpmlint filters
+verify/             the verification driver, update gate, results.json and rpmlint filters
 docs/               verification and version notes
 ```
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` holds three jobs: the unit and golden tests on Python 3.10 and 3.12, a Debian build with `dpkg-buildpackage` and `lintian`, and an Arch build with `makepkg` inside `archlinux:base-devel`.
+`.github/workflows/ci.yml` holds five jobs: the unit and golden tests on Python 3.10 and 3.12, a Debian build with `dpkg-buildpackage` and `lintian`, an Arch build with `makepkg` and a visible namcap warning, a verification job that runs `verify/run_verification.py` on the host for the Ubuntu, Debian and Homebrew targets and uploads `verify/results-ci.json`, and an update gate that runs `verify/check_results.py`. Each job states which targets it cannot run instead of marking them as passed.
 
-These jobs have not been run on GitHub Actions. I ran the same steps myself, in clean distribution root filesystems under bubblewrap:
+The table below records local reproductions of the build jobs on 2026-12-04, in clean distribution root filesystems under bubblewrap. The workflow itself is the source of truth for CI status and job output:
 
 | Job | Environment | Result |
 |---|---|---|
-| test | Ubuntu 24.04, Python 3.12.3 | 67 tests, OK |
+| test | Ubuntu 24.04, Python 3.12.3 | 67 tests at the time, OK; the suite now has 71 |
 | debian | Ubuntu 24.04, dpkg-buildpackage, Lintian 2.117.0ubuntu1.6 | `greeter_1.0.0-0ubuntu1_all.deb` built, `lintian --pedantic` produced no tags |
 | arch | archlinux base-devel, makepkg 7.1.0 | `.SRCINFO` matched `makepkg --printsrcinfo`, `greeter-1.0.0-1-any.pkg.tar.zst` built |
 
-The Python 3.10 half of the test matrix was not reproduced in a container. The exact commands and the captured output are in [docs/ci-local.md](docs/ci-local.md).
+The update gate also runs locally with `python3 verify/check_results.py`. The exact commands and the captured output are in [docs/ci-local.md](docs/ci-local.md).
 
 ## Licence
 

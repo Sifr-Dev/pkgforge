@@ -26,5 +26,5 @@ install -Dm755 target/release/rustapp %{buildroot}%{_bindir}/rustapp
 %{_bindir}/rustapp
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 0.3.0-0.1.rc1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 0.3.0-0.1.rc1
 - Package for this release

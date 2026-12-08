@@ -34,5 +34,5 @@ cmakeapp converts raster images between common formats from the command line.
 %{_bindir}/cmakeapp
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 3.0.1-1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 3.0.1-1
 - Package for this release

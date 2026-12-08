@@ -36,5 +36,5 @@ pyapp counts words, lines and characters in text files and prints a table.
 %{_bindir}/pyapp
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 2.1.0-1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 2.1.0-1
 - Package for this release

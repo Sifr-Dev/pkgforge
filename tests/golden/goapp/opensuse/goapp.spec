@@ -31,5 +31,5 @@ install -Dm755 goapp %{buildroot}%{_bindir}/goapp
 %{_bindir}/goapp
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 1.4.2-1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 1.4.2-1
 - Package for this release

@@ -32,5 +32,5 @@ npm install -g --prefix %{buildroot}%{_prefix} --no-audit --no-fund nodeapp-%{ve
 %{_bindir}/nodeapp
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 1.0.0-1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 1.0.0-1
 - Package for this release

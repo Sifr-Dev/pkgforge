@@ -39,5 +39,5 @@ make test
 %{_mandir}/man1/greet.1*
 
 %changelog
-* Fri Dec 04 2026 Mohamed Salahy <Salahy@tutanota.com> - 1.0.0-1
+* Mon Nov 17 2025 Mohamed Salahy <Salahy@tutanota.com> - 1.0.0-1
 - Package for this release

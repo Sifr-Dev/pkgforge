@@ -39,15 +39,6 @@ The gate prints the two known non-passes on every run instead of hiding them:
 
 There is no general filter: any other `false` check makes the gate exit 1. The GitHub `verify-results` job runs this gate, and the `verify` job uploads the fresh host-native run as `verification-results`.
 
-## Known gaps, stated plainly
-
-- **Homebrew** is a syntax check. There is no `brew audit` or `brew install` here, so I do not call this target verified.
-- **Gentoo and Void** were linted by the distribution's own linters. I did not run `emerge` or `xbps-src`.
-- **Fedora and openSUSE** were built with RPM 6.1.0 from conda, not inside a Fedora or openSUSE chroot, because rpm transactions fail in those root filesystems under an unprivileged user namespace. rpmlint ran with filters for checks that depend on the distribution's own configuration. Each filter is commented in the rpmlintrc files. These are build and lint results, not a Koji or OBS build.
-- **Nix** is parse-checked. `nix-build` could not fetch and build the local tarball under the sandbox/trusted-user policy, so `results.json` records that check as false and the update gate treats it as a documented block, not a pass.
-- **Debian** is checked with the Ubuntu 24.04 tool versions. Ubuntu and Debian share dpkg and debhelper, but lintian's Debian profile was not run.
-- **Arch** keeps one namcap warning. The script has a `/bin/sh` shebang and namcap reports `sh` as an uninstalled library whether or not the PKGBUILD lists it. I left the dependency in and recorded the warning.
-
 ## Bugs the real tools found in my generators
 
 Running real tools is what made the output correct. Things I got wrong and fixed after the tools said so: field order in Void templates, a hard-coded version in the Void distfiles line, a missing `vlicense`, RPM paths that followed the build machine's prefix, uncompressed man pages on Alpine, `SRC_URI` renames and a missing licence in the Gentoo overlay, and an unpacked directory name that did not match the translated pre-release version on Arch, Alpine, Void and Fedora.

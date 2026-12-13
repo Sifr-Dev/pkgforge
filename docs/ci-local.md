@@ -64,4 +64,3 @@ cd ~/arch && makepkg --printsrcinfo | diff - .SRCINFO && makepkg -f --nodeps
 ```
 
 Output: the generated `.SRCINFO` matched `makepkg --printsrcinfo` byte for byte, and makepkg finished with `greeter 1.0.0-1` producing `greeter-1.0.0-1-any.pkg.tar.zst`.
-

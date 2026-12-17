@@ -52,7 +52,7 @@ A manifest for a small shell tool:
   "description": "greeter prints a short greeting in English or Arabic.",
   "license": "MIT",
   "homepage": "https://example.org/greeter",
-  "maintainer": "Mohamed Salahy <Salahy@tutanota.com>",
+  "maintainer": "Mohamed Salahi <Salahi@tutanota.com>",
   "build_system": "make",
   "noarch": true,
   "binaries": ["greet"],
@@ -104,6 +104,6 @@ The update gate also runs locally with `python3 verify/check_results.py`. The ex
 
 ## Licence
 
-MIT. Mohamed Salahy.
+MIT. Mohamed Salahi.
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub>Part of <a href="https://sifr.is-a.dev">Sifr / صفر</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
